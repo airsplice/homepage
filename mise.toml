@@ -1,0 +1,32 @@
+[tools]
+hugo = "0.172.4"
+"github:tailwindlabs/tailwindcss" = "3.4.19"
+
+[tasks."css:build"]
+description = "Build Tailwind CSS (run after changing template classes)"
+run = "tailwindcss -i assets/css/input.css -o static/css/tailwind.css --minify"
+
+[tasks."css:watch"]
+description = "Watch and rebuild Tailwind CSS during development"
+run = "tailwindcss -i assets/css/input.css -o static/css/tailwind.css --watch"
+
+[tasks.dev]
+description = "Start development server with drafts (run css:watch in a separate terminal)"
+run = "hugo server -D --buildFuture --renderToMemory"
+
+[tasks.serve]
+description = "Start server without drafts (test prod)"
+run = "hugo server --renderToMemory"
+
+[tasks.build]
+description = "Build production site"
+depends = ["css:build"]
+run = "hugo --gc --minify"
+
+[tasks.clean]
+description = "Remove build output"
+run = "rm -rf docs"
+
+[tasks.rebuild]
+description = "Clean and rebuild"
+depends = ["clean", "build"]

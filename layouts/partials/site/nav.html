@@ -1,0 +1,17 @@
+<header class="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+    <a href="{{ "/" | relURL }}" class="flex items-center gap-3" aria-label="Airsplice home">
+      <img src="{{ "images/airsplice.svg" | relURL }}" alt="" class="h-8 w-8" width="32" height="32">
+      <span class="text-xl font-bold tracking-tight">Airsplice</span>
+    </a>
+    <nav class="flex items-center gap-1 text-sm font-medium" aria-label="Main">
+      {{ $here := . }}
+      {{ range (where .Site.RegularPages "Section" "apps").ByWeight }}
+      <a href="{{ .RelPermalink }}" style="{{ partial "site/accent.html" . }}" class="hidden rounded-md px-3 py-2 transition-colors hover:bg-paper-sunk sm:inline {{ if eq . $here }}text-ink underline decoration-accent decoration-4 underline-offset-8{{ else }}text-ink-dim{{ end }}"{{ if eq . $here }} aria-current="page"{{ end }}>{{ .Title }}</a>
+      {{ end }}
+      <a href="{{ "apps/" | relURL }}" class="rounded-md px-3 py-2 text-ink-dim transition-colors hover:bg-paper-sunk sm:hidden">Tools</a>
+      <a href="{{ "docs/" | relURL }}" class="rounded-md px-3 py-2 text-ink-dim transition-colors hover:bg-paper-sunk">Docs</a>
+      <a href="{{ .Site.Params.github }}" class="ml-2 rounded-md bg-ink px-4 py-2 text-paper transition-opacity hover:opacity-85">GitHub</a>
+    </nav>
+  </div>
+</header>

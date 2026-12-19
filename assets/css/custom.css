@@ -1,0 +1,29 @@
+/* The documentation (the Hextra theme) in Airsplice's colors and type.
+   The rest of the site is styled by assets/css/input.css. */
+
+:root {
+  /* Links and marks: the player's lime, dark enough to read on white. */
+  --primary-hue: 81deg;
+  --primary-saturation: 100%;
+  --primary-lightness: 27%;
+}
+.dark {
+  --primary-hue: 78deg;
+  --primary-saturation: 100%;
+  --primary-lightness: 62%;
+}
+
+html {
+  font-family: 'Archivo', system-ui, sans-serif;
+}
+code,
+kbd,
+pre,
+.hextra-code-block {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+.content h1,
+.content h2,
+.content h3 {
+  letter-spacing: -0.02em;
+}

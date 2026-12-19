@@ -1,0 +1,18 @@
+<footer class="border-t border-line bg-paper-sunk">
+  <div class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 sm:flex-row sm:items-end sm:justify-between sm:px-8">
+    <div>
+      <div class="flex items-center gap-3">
+        <img src="{{ "images/airsplice.svg" | relURL }}" alt="" class="h-7 w-7" width="28" height="28">
+        <span class="text-lg font-bold tracking-tight">Airsplice</span>
+      </div>
+      <p class="mt-3 max-w-sm text-sm text-ink-dim">Open source tools for live production, under the Apache License 2.0.</p>
+    </div>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-ink-dim">
+      {{ range (where .Site.RegularPages "Section" "apps").ByWeight }}
+      <li><a href="{{ .RelPermalink }}" class="transition-colors hover:text-ink">{{ .Title }}</a></li>
+      {{ end }}
+      <li><a href="{{ "docs/" | relURL }}" class="transition-colors hover:text-ink">Docs</a></li>
+      <li><a href="{{ .Site.Params.github }}" class="transition-colors hover:text-ink">GitHub</a></li>
+    </ul>
+  </div>
+</footer>

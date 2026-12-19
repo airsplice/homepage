@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="border-b border-line">
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+    <p class="label mb-4">Airsplice</p>
+    <h1 class="display text-5xl sm:text-6xl">{{ .Title }}</h1>
+  </div>
+</div>
+<div class="mx-auto grid max-w-6xl gap-5 px-5 py-16 sm:grid-cols-2 sm:px-8">
+  {{ range .Pages.ByWeight }}
+  <a href="{{ .RelPermalink }}" style="{{ partial "site/accent.html" . }}" class="group rounded-xl border border-line bg-paper-card p-7 transition-shadow hover:shadow-lg">
+    <img src="{{ printf "images/apps/%s.svg" .Params.app | relURL }}" alt="" class="h-16 w-16" width="64" height="64">
+    <h2 class="mt-6 text-3xl font-bold tracking-tight">{{ .Title }}</h2>
+    <p class="mt-2 text-ink-dim">{{ .Params.tagline }}</p>
+    <p class="mt-6 flex items-center justify-between"><span class="label">v{{ .Params.version }}</span><span class="font-semibold underline decoration-accent decoration-4 underline-offset-4">Read more</span></p>
+  </a>
+  {{ end }}
+</div>
+{{ end }}

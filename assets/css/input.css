@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --accent: #c9ff45;
+    --accent-ink: #4b7300;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  ::selection {
+    background: var(--accent);
+    color: #161514;
+  }
+}
+
+@layer components {
+  /* Headlines. */
+  .display {
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+  }
+  /* Small labels, as on a patch sheet. */
+  .label {
+    @apply font-mono text-xs uppercase tracking-[0.16em] text-ink-faint;
+  }
+  /* A swatch of the app's color beside its name. */
+  .tally {
+    @apply inline-block h-2.5 w-2.5 rounded-full;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px rgba(22, 21, 20, 0.25);
+  }
+  /* A headline word marked in the app's color, as with a highlighter. */
+  .mark {
+    background: linear-gradient(to top, var(--accent) 0, var(--accent) 38%, transparent 38%);
+  }
+  /* A screenshot, in a window of its own. */
+  .shot {
+    @apply w-full rounded-xl border border-line-strong;
+    box-shadow: 0 30px 60px -20px rgba(22, 21, 20, 0.35), 0 8px 20px -8px rgba(22, 21, 20, 0.2);
+  }
+  /* Signal on a line of the diagram. */
+  .signal {
+    stroke-dasharray: 3 9;
+    animation: signal 1.6s linear infinite;
+  }
+  @keyframes signal {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .signal {
+      animation: none;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ if .IsHome }}{{ .Site.Params.tagline }}{{ else }}{{ .Title }} | Airsplice{{ end }}</title>
+  {{ $description := .Description | default .Site.Params.description }}
+  <meta name="description" content="{{ $description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Params.tagline }}{{ else }}{{ .Title }} | Airsplice{{ end }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#f5f5ef">
+  <link rel="icon" type="image/svg+xml" href="{{ "images/favicon.svg" | relURL }}">
+  <link rel="preload" href="{{ "fonts/archivo-latin-wdth-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Archivo, with its weight and width axes; JetBrains Mono. See FONTS.md. */
+    @font-face {
+      font-family: 'Archivo';
+      font-style: normal;
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+      font-display: swap;
+      src: url('{{ "fonts/archivo-latin-wdth-normal.woff2" | relURL }}') format('woff2');
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 100 800;
+      font-display: swap;
+      src: url('{{ "fonts/jetbrains-mono-latin-wght-normal.woff2" | relURL }}') format('woff2');
+    }
+  </style>
+  <link rel="stylesheet" href="{{ "css/tailwind.css" | relURL }}">
+</head>
+<body class="bg-paper text-ink font-sans antialiased"{{ if .Params.accent }} style="{{ partial "site/accent.html" . }}"{{ end }}>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">Skip to the content</a>
+  {{ partial "site/nav.html" . }}
+  <main id="main">
+  {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "site/footer.html" . }}
+</body>
+</html>

@@ -1,0 +1,31 @@
+name: Deploy
+
+on:
+  pull_request:
+    branches: [main]
+    types: [labeled]
+
+jobs:
+  deploy:
+    if: contains(github.event.label.name, 'deploy')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true # the documentation's theme, themes/hextra
+          ref: ${{ github.event.pull_request.head.ref }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: jdx/mise-action@v2
+
+      - name: Build site
+        run: mise run rebuild
+
+      - name: Commit docs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          git diff --cached --quiet && echo "No changes to commit" || (git commit -m "Build site for deployment" && git push)

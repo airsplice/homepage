@@ -1,0 +1,25 @@
+name: Build Check
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true # the documentation's theme, themes/hextra
+
+      - uses: jdx/mise-action@v2
+
+      - name: Build site
+        run: mise run build
+
+      - name: Verify build output
+        run: |
+          test -f docs/index.html || (echo "Build failed: docs/index.html missing" && exit 1)
+          test -f docs/apps/player/index.html || (echo "Build failed: an app page is missing" && exit 1)
+          test -f docs/css/tailwind.css || (echo "Build failed: docs/css/tailwind.css missing" && exit 1)
+          test -f docs/CNAME || (echo "Build failed: docs/CNAME missing" && exit 1)

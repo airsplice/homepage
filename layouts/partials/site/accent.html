@@ -1,0 +1,2 @@
+{{- /* The style that sets an app's colors on an element. Pass the app's page. */ -}}
+{{- return (printf "--accent: %s; --accent-ink: %s" .Params.accent .Params.accentInk | safeCSS) -}}

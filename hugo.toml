@@ -1,0 +1,81 @@
+# The site is served by GitHub Pages at this domain, which static/CNAME names.
+baseURL = "https://airsplice.io/"
+locale = "en"
+title = "Airsplice"
+publishDir = "docs"
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[frontmatter]
+  lastmod = ["updated", "lastmod", ":git", "date"]
+
+# The documentation under content/docs is drawn by the Hextra theme, a git
+# submodule in themes/hextra. Only its templates, styles and strings are
+# used: its static files (its own favicons) are left out.
+[module]
+  [[module.imports]]
+    path = "hextra"
+    [[module.imports.mounts]]
+      source = "layouts"
+      target = "layouts"
+    [[module.imports.mounts]]
+      source = "assets"
+      target = "assets"
+    [[module.imports.mounts]]
+      source = "i18n"
+      target = "i18n"
+    [[module.imports.mounts]]
+      source = "data"
+      target = "data"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    noClasses = false
+
+# The documentation's top bar. The rest of the site's is layouts/partials/site/nav.html.
+[[menu.main]]
+  name = "Docs"
+  pageRef = "/docs"
+  weight = 1
+[[menu.main]]
+  name = "Tools"
+  pageRef = "/apps"
+  weight = 2
+[[menu.main]]
+  name = "Search"
+  weight = 3
+  [menu.main.params]
+    type = "search"
+[[menu.main]]
+  name = "GitHub"
+  url = "https://github.com/airsplice"
+  weight = 4
+  [menu.main.params]
+    icon = "github"
+
+[params]
+  tagline = "Airsplice: tools for running a show"
+  description = "Open source tools for live production: video playback, broadcast graphics, lighting and displays. They work together, and one file carries the whole show."
+  github = "https://github.com/airsplice"
+
+  # The rest is for the documentation (Hextra).
+  [params.navbar]
+    displayTitle = true
+    displayLogo = true
+    [params.navbar.logo]
+      path = "images/airsplice.svg"
+      width = 24
+      height = 24
+  [params.theme]
+    default = "light"
+    displayToggle = true
+  [params.footer]
+    displayCopyright = false
+    displayPoweredBy = false
+  [params.search]
+    enable = true
+    type = "flexsearch"
+  [params.editURL]
+    enable = true
+    base = "https://github.com/airsplice/homepage/edit/main/content"

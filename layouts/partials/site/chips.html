@@ -1,0 +1,7 @@
+{{/* A line of what an app sends or takes. Pass (dict "label" "Sends" "items" (slice ...)). */}}
+{{ with .items }}
+<div class="flex flex-wrap items-center gap-2">
+  <span class="label mr-1 w-14">{{ $.label }}</span>
+  {{ range . }}<span class="rounded-full border border-line-strong bg-paper-card px-3 py-1 text-sm font-medium text-ink-dim">{{ . }}</span>{{ end }}
+</div>
+{{ end }}

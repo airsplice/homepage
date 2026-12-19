@@ -1,0 +1,95 @@
+{{ define "main" }}
+{{ $apps := (where .Site.RegularPages "Section" "apps").ByWeight }}
+{{ $shots := slice }}
+{{ range .Params.shots }}{{ if fileExists (printf "static/images/shots/%s" .src) }}{{ $shots = $shots | append . }}{{ end }}{{ end }}
+
+<!-- Hero -->
+<section class="border-b border-line">
+  <div class="mx-auto max-w-6xl px-5 pt-14 sm:px-8 sm:pt-20">
+    <div class="flex items-center gap-4">
+      <img src="{{ printf "images/apps/%s.svg" .Params.app | relURL }}" alt="" class="h-16 w-16 sm:h-20 sm:w-20" width="80" height="80">
+      <div>
+        <p class="text-2xl font-bold tracking-tight sm:text-3xl">Airsplice {{ .Title }}</p>
+        <p class="label mt-1 flex items-center gap-2"><span class="tally"></span>v{{ .Params.version }}</p>
+      </div>
+    </div>
+    <h1 class="display mt-10 max-w-4xl text-5xl sm:text-7xl"><span class="mark">{{ .Params.tagline }}</span></h1>
+    <p class="mt-8 max-w-3xl text-lg leading-relaxed text-ink-dim sm:text-xl">{{ .Params.lede }}</p>
+    <div class="mt-8 flex flex-col gap-3">
+      {{ partial "site/chips.html" (dict "label" "Sends" "items" .Params.sends) }}
+      {{ partial "site/chips.html" (dict "label" "Takes" "items" .Params.takes) }}
+    </div>
+    {{ with index $shots 0 }}
+    <img src="{{ printf "images/shots/%s" .src | relURL }}" alt="{{ .alt }}" class="shot mb-16 mt-14 sm:mb-24 sm:mt-20" width="2880" height="1800">
+    {{ else }}
+    <div class="h-16 sm:h-20"></div>
+    {{ end }}
+  </div>
+</section>
+
+<!-- Features -->
+<section class="border-b border-line">
+  <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+    <h2 class="display text-4xl sm:text-5xl">What it does</h2>
+    <dl class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {{ range $i, $f := .Params.features }}
+      <div class="rounded-xl border border-line bg-paper-card p-6">
+        <span class="font-mono text-sm font-semibold text-accent-ink">{{ printf "%02d" (add $i 1) }}</span>
+        <dt class="mt-3 text-xl font-bold tracking-tight">{{ .title }}</dt>
+        <dd class="mt-3 leading-relaxed text-ink-dim">{{ .text }}</dd>
+      </div>
+      {{ end }}
+    </dl>
+  </div>
+</section>
+
+<!-- More screenshots -->
+{{ with after 1 $shots }}
+<section class="border-b border-line bg-paper-sunk">
+  <div class="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-20 sm:px-8">
+    {{ range . }}
+    <figure>
+      <img src="{{ printf "images/shots/%s" .src | relURL }}" alt="{{ .alt }}" class="shot" width="2880" height="1800" loading="lazy">
+      <figcaption class="mt-4 text-sm text-ink-dim">{{ .alt }}</figcaption>
+    </figure>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+<!-- Get it -->
+<section class="border-b border-line">
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2">
+    <div>
+      <h2 class="display text-4xl sm:text-5xl">Run it.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-ink-dim">Clone it and run it. The README covers what a Linux build needs and every keyboard shortcut.</p>
+      {{ with .Params.startNote }}<p class="mt-4 leading-relaxed text-ink-dim">{{ . }}</p>{{ end }}
+      <dl class="mt-8 space-y-4 border-t border-line pt-6">
+        <div class="grid grid-cols-[6rem_1fr] gap-4"><dt class="label pt-1">Runs on</dt><dd class="text-ink-dim">{{ .Params.platforms }}</dd></div>
+        <div class="grid grid-cols-[6rem_1fr] gap-4"><dt class="label pt-1">Licence</dt><dd class="text-ink-dim">Apache License 2.0</dd></div>
+        <div class="grid grid-cols-[6rem_1fr] gap-4"><dt class="label pt-1">Source</dt><dd><a href="{{ .Params.repo }}" class="font-semibold underline decoration-accent decoration-4 underline-offset-4">{{ strings.TrimPrefix "https://" .Params.repo }}</a></dd></div>
+      </dl>
+    </div>
+    <pre class="self-start overflow-x-auto rounded-xl bg-night p-6 font-mono text-sm leading-loose text-night-text"><code>{{ range split (strings.TrimSpace .Params.start) "\n" }}<span class="text-night-faint">$</span> {{ . }}
+{{ end }}</code></pre>
+  </div>
+</section>
+
+<!-- The others -->
+<nav class="mx-auto max-w-6xl px-5 py-16 sm:px-8" aria-label="The other tools">
+  <h2 class="label mb-6">The other tools</h2>
+  <ul class="grid gap-4 sm:grid-cols-3">
+    {{ range $apps }}{{ if ne . $ }}
+    <li>
+      <a href="{{ .RelPermalink }}" class="flex h-full items-center gap-4 rounded-xl border border-line bg-paper-card p-4 transition-shadow hover:shadow-lg">
+        <img src="{{ printf "images/apps/%s.svg" .Params.app | relURL }}" alt="" class="h-12 w-12" width="48" height="48" loading="lazy">
+        <span>
+          <span class="block text-xl font-bold tracking-tight">{{ .Title }}</span>
+          <span class="text-sm text-ink-dim">{{ .Params.tagline }}</span>
+        </span>
+      </a>
+    </li>
+    {{ end }}{{ end }}
+  </ul>
+</nav>
+{{ end }}

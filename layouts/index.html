@@ -1,0 +1,209 @@
+{{ define "main" }}
+{{ $apps := (where .Site.RegularPages "Section" "apps").ByWeight }}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Airsplice",
+  "url": {{ .Site.BaseURL }},
+  "description": {{ .Site.Params.description }}
+}
+</script>
+
+<!-- Hero -->
+<section class="border-b border-line">
+  <div class="mx-auto max-w-6xl px-5 pt-16 sm:px-8 sm:pt-24">
+    <div class="max-w-3xl">
+      <p class="label mb-5">Open source tools for live production</p>
+      <h1 class="display text-5xl sm:text-7xl">Run the <span class="mark">whole show.</span></h1>
+      <p class="mt-7 max-w-2xl text-lg leading-relaxed text-ink-dim sm:text-xl">
+        Playback, graphics, lighting and screens, as four apps that work together.
+        A lighting cue plays a clip and takes a lower third. One file carries the lot.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="#tools" class="rounded-md bg-ink px-6 py-3 font-semibold text-paper transition-opacity hover:opacity-85">See the tools</a>
+        <a href="{{ .Site.Params.github }}" class="rounded-md border border-line-strong bg-paper-card px-6 py-3 font-semibold transition-colors hover:border-ink">Source on GitHub</a>
+      </div>
+    </div>
+    {{ if fileExists "static/images/shots/lighting-live.png" }}
+    <div class="relative mt-14 sm:mt-20">
+      <img src="{{ "images/shots/lighting-live.png" | relURL }}" alt="Airsplice Lighting running its demo show" class="shot" width="2880" height="1800">
+    </div>
+    <div class="h-16 sm:h-24"></div>
+    {{ else }}
+    <div class="h-16"></div>
+    {{ end }}
+  </div>
+</section>
+
+<!-- The tools -->
+<section id="tools" class="scroll-mt-16 border-b border-line">
+  <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+    <div class="max-w-2xl">
+      <p class="label mb-4">Four tools</p>
+      <h2 class="display text-4xl sm:text-5xl">Use one, or all of them.</h2>
+    </div>
+    <div class="mt-16 flex flex-col gap-20 sm:gap-28">
+      {{ range $i, $app := $apps }}
+      {{ $shot := "" }}
+      {{ range .Params.shots }}{{ if and (not $shot) (fileExists (printf "static/images/shots/%s" .src)) }}{{ $shot = . }}{{ end }}{{ end }}
+      {{/* The hero shows Lighting's first shot, so here it shows another. */}}
+      {{ with .Params.homeShot }}{{ if fileExists (printf "static/images/shots/%s" .) }}{{ $shot = dict "src" . }}{{ end }}{{ end }}
+      <article style="{{ partial "site/accent.html" . }}" class="grid items-center gap-10 lg:gap-14 {{ if modBool $i 2 }} lg:grid-cols-[0.8fr_1.2fr] {{ else }} lg:grid-cols-[1.2fr_0.8fr] {{ end }}">
+        <div class="{{ if modBool $i 2 }} lg:order-1 {{ else }} lg:order-2 {{ end }}">
+          <div class="flex items-center gap-4">
+            <img src="{{ printf "images/apps/%s.svg" .Params.app | relURL }}" alt="" class="h-14 w-14" width="56" height="56" loading="lazy">
+            <div>
+              <h3 class="text-3xl font-bold tracking-tight">{{ .Title }}</h3>
+              <p class="label mt-1">v{{ .Params.version }}</p>
+            </div>
+          </div>
+          <p class="mt-6 text-2xl font-semibold leading-snug tracking-tight">{{ .Params.tagline }}</p>
+          <p class="mt-4 leading-relaxed text-ink-dim">{{ .Params.lede }}</p>
+          <a href="{{ .RelPermalink }}" class="group mt-6 inline-flex items-center gap-2 font-semibold underline decoration-accent decoration-4 underline-offset-4">
+            More about {{ .Title }} <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+        <a href="{{ .RelPermalink }}" class="{{ if modBool $i 2 }} lg:order-2 {{ else }} lg:order-1 {{ end }}" tabindex="-1" aria-hidden="true">
+          {{ if $shot }}
+          <img src="{{ printf "images/shots/%s" $shot.src | relURL }}" alt="" class="shot" width="2880" height="1800" loading="lazy">
+          {{ else }}
+          <div class="flex aspect-[16/10] items-center justify-center rounded-xl border border-line bg-accent/25">
+            <img src="{{ printf "images/apps/%s.svg" .Params.app | relURL }}" alt="" class="h-32 w-32 drop-shadow-xl" width="128" height="128" loading="lazy">
+          </div>
+          {{ end }}
+        </a>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- Together -->
+<section class="border-b border-line bg-paper-sunk">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2">
+    <div>
+      <p class="label mb-4">Together</p>
+      <h2 class="display text-4xl sm:text-5xl">One GO runs the lot.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-ink-dim">
+        A lighting cue can send OSC and MIDI Show Control as it goes, so the same GO that changes the lights plays a clip in Player and takes a graphic in Graphics.
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-ink-dim">
+        Player and Graphics share their pictures over OMT on the network, and over Syphon or Spout on the same computer. Display puts any of them full screen on the monitors you choose.
+      </p>
+    </div>
+    <div class="rounded-xl border border-line bg-paper-card p-4 sm:p-8">
+      {{ partial "site/flow.html" . }}
+    </div>
+  </div>
+</section>
+
+<!-- With what you have -->
+<section class="border-b border-line">
+  <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+    <div class="max-w-3xl">
+      <p class="label mb-4">With what you have</p>
+      <h2 class="display text-4xl sm:text-5xl">Works with <span class="mark">OBS</span>, and the rest of your rig.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-ink-dim">
+        You do not have to switch everything at once. Each tool speaks the protocols your other software and hardware already use, so it drops in beside them.
+      </p>
+    </div>
+    <dl class="mt-12 grid gap-6 lg:grid-cols-3">
+      <div class="rounded-xl border border-line bg-paper-card p-6">
+        <dt class="text-xl font-bold tracking-tight">OBS and other switchers</dt>
+        <dd class="mt-3 leading-relaxed text-ink-dim">Player and Graphics appear in OBS as sources: over Syphon on a Mac, Spout on Windows, or OMT across the network. Graphics arrive with their transparency, so a lower third sits over your camera with no chroma key.</dd>
+      </div>
+      <div class="rounded-xl border border-line bg-paper-card p-6">
+        <dt class="text-xl font-bold tracking-tight">Controllers and show control</dt>
+        <dd class="mt-3 leading-relaxed text-ink-dim">Player and Graphics take OSC and MIDI Show Control, so a button box, a MIDI controller or the console you already own can play clips and take graphics.</dd>
+      </div>
+      <div class="rounded-xl border border-line bg-paper-card p-6">
+        <dt class="text-xl font-bold tracking-tight">Lights you already hang</dt>
+        <dd class="mt-3 leading-relaxed text-ink-dim">Lighting drives any DMX fixture over Art-Net, sACN or a USB interface, with a library of fixture types to patch from, and Philips Hue lights alongside them.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- One file -->
+<section class="border-b border-line">
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:items-center">
+    <pre class="overflow-x-auto rounded-xl bg-night p-6 font-mono text-sm leading-relaxed text-night-text lg:order-1" aria-label="An example .airsplice file"><code>version: 1
+<span class="text-player">player:</span>
+  playlist:
+    name: Stage Left
+    entries:
+    - intro.mp4
+    - path: slides/title.png
+      dissolve: 2.5
+<span class="text-graphics">graphics:</span>
+  width: 1920
+  height: 1080
+<span class="text-lighting">lighting:</span>
+  cues:
+  - number: 1
+    label: Preset
+    fade: 3
+    osc: /airsplice/clip/2
+<span class="text-display">display:</span>
+  monitors:
+  - display: Display 2
+    source: syphon:Airsplice Graphics</code></pre>
+    <div class="lg:order-2">
+      <p class="label mb-4">.airsplice</p>
+      <h2 class="display text-4xl sm:text-5xl">One file for the whole show.</h2>
+      <p class="mt-6 text-lg leading-relaxed text-ink-dim">
+        Every tool reads and writes the same file, each under its own key: the playlist, the graphics project, the lighting show and the monitors.
+      </p>
+      <p class="mt-4 text-lg leading-relaxed text-ink-dim">
+        A tool opens its own section and keeps the others when it saves, so the file you hand over is the show. It is plain text, so you can read it and see what changed between versions.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- How they are built -->
+<section class="border-b border-line">
+  <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+    <h2 class="display max-w-3xl text-4xl sm:text-5xl">Built for the room, not the demo.</h2>
+    <dl class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-xl border border-line bg-paper-card p-6">
+        <span class="block h-1.5 w-10 rounded-full bg-player"></span>
+        <dt class="mt-5 text-lg font-bold">Open protocols</dt>
+        <dd class="mt-2 text-ink-dim">Art-Net, sACN, OSC, MIDI Show Control, OMT, Syphon and Spout. The tools reach each other the same way they reach everything else in the rack.</dd>
+      </div>
+      <div class="rounded-xl border border-line bg-paper-card p-6">
+        <span class="block h-1.5 w-10 rounded-full bg-graphics"></span>
+        <dt class="mt-5 text-lg font-bold">Keyboard first</dt>
+        <dd class="mt-2 text-ink-dim">GO in Lighting and Take in Graphics are the space bar. The tools are made to be run from the keys, so your eyes stay on the stage.</dd>
+      </div>
+      <div class="rounded-xl border border-line bg-paper-card p-6">
+        <span class="block h-1.5 w-10 rounded-full bg-lighting"></span>
+        <dt class="mt-5 text-lg font-bold">Comes back as it was</dt>
+        <dd class="mt-2 text-ink-dim">Each tool keeps its work between launches. Outputs return when a display is plugged back in, and sources when a sender restarts.</dd>
+      </div>
+      <div class="rounded-xl border border-line bg-paper-card p-6">
+        <span class="block h-1.5 w-10 rounded-full bg-display"></span>
+        <dt class="mt-5 text-lg font-bold">Open source</dt>
+        <dd class="mt-2 text-ink-dim">Apache License 2.0. Read the code, build it yourself, and run it on macOS, Linux or a Raspberry Pi 5.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- Closing -->
+<section>
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2">
+    <div>
+      <p class="label mb-4">Start with one</p>
+      <h2 class="display text-4xl sm:text-6xl">Clone it. Run it.</h2>
+      <p class="mt-6 max-w-xl text-lg text-ink-dim">The lighting console opens with a demo show to try. Each tool's page says what it needs to build.</p>
+    </div>
+    <pre class="overflow-x-auto rounded-xl bg-night p-6 font-mono text-sm leading-loose text-night-text"><code><span class="text-night-faint">$</span> git clone https://github.com/airsplice/player
+<span class="text-night-faint">$</span> git clone https://github.com/airsplice/lighting
+<span class="text-night-faint">$</span> cd lighting
+<span class="text-night-faint">$</span> cargo run --release</code></pre>
+  </div>
+</section>
+{{ end }}

@@ -1,7 +1,5 @@
-# No custom domain yet: this is where GitHub Pages serves the repository.
-# With a domain, set it here and put it in static/CNAME. Every link in the
-# layouts is made relative to this, so nothing else changes.
-baseURL = "https://airsplice.github.io/homepage/"
+# The site is served by GitHub Pages at this domain, which static/CNAME names.
+baseURL = "https://airsplice.io/"
 locale = "en"
 title = "Airsplice"
 publishDir = "docs"

@@ -22,3 +22,4 @@ jobs:
           test -f docs/index.html || (echo "Build failed: docs/index.html missing" && exit 1)
           test -f docs/apps/player/index.html || (echo "Build failed: an app page is missing" && exit 1)
           test -f docs/css/tailwind.css || (echo "Build failed: docs/css/tailwind.css missing" && exit 1)
+          test -f docs/CNAME || (echo "Build failed: docs/CNAME missing" && exit 1)

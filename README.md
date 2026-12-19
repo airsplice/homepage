@@ -88,10 +88,9 @@ GitHub Pages serves `docs/` on `main`.
 | `deploy` label added | `deploy.yml` | Rebuilds and commits `docs/` to the PR's branch. |
 | Merged to main | GitHub Pages | The site goes live. |
 
-There is no custom domain yet: `baseURL` in `hugo.toml` is where GitHub
-Pages serves the repository. With a domain, set `baseURL` to it and put the
-domain in `static/CNAME`. Every link in the layouts is relative to
-`baseURL`, so nothing else changes.
+The site lives at <https://airsplice.io>: `baseURL` in `hugo.toml` and
+`static/CNAME` both name it, and GitHub Pages needs it set as the custom
+domain in the repository settings.
 
 ## Fonts and images
 

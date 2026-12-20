@@ -103,3 +103,7 @@ Each tool's section is described with that tool:
 ## Working with the file
 
 Because the file is plain text, it can be read, compared between versions and kept in version control. Media is not inside it: a playlist names files by path, so keep the media beside the file, or in the same place on every computer.
+
+## Saving from several tools
+
+Each tool saves only its own section, so the tools can all have one show open and save in any order. A tool that saves writes a small file beside the show, named after it with `.lock` on the end (`spring.airsplice.lock`). It is how the tools take turns when two save at the same moment, so that neither loses the other's changes. It holds nothing, it is safe to delete while no tool is saving, and it need not be kept in version control or copied with the show.

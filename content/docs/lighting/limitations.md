@@ -41,6 +41,7 @@ This page lists what the console does not do yet, what has only been tested agai
 
 ### Windows
 
+- Art-Net, OSC and saving are tested on Windows 11 by the project's system test. Building on Windows itself has not been tried: the builds tested were made on Linux.
 - Serial ports and MIDI out on Windows have been type-checked, not run.
 
 ## Where to look first

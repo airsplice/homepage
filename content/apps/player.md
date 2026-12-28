@@ -10,7 +10,7 @@ version: "0.7.0"
 tagline: "Video and music playback for shows."
 description: "Airsplice Player plays video, music and stills from a playlist, full screen on any number of displays, and takes cues over OSC, DMX and MIDI Show Control."
 lede: "A playlist, tabs to cut between, and the picture full screen on as many displays as you plug in. Seeks land on the exact time asked for, and the next entry is cued in the background, so moving on is instant."
-platforms: "macOS, Linux and the Raspberry Pi 5."
+platforms: "macOS, Linux (including the Raspberry Pi 5) and Windows."
 sends: ["Syphon", "Spout", "OMT"]
 takes: ["OSC", "Art-Net", "sACN", "MIDI Show Control"]
 features:

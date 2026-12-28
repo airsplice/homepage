@@ -9,6 +9,7 @@ This page lists what Graphics does not do yet, and the usual causes when somethi
 ## Known limitations
 
 - Data feeds are files. URLs are not read yet.
+- On Windows, OMT out and OSC in are tested on Windows 11 by the project's system test. Building on Windows itself has not been tried: the builds tested were made on Linux.
 - MIDI input on Windows has been type-checked, not run.
 - On Linux the ALSA sequencer path has not received real MIDI.
 - Spout has been type-checked for Windows but not run.

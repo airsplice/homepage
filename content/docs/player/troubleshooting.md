@@ -145,7 +145,8 @@ Quit the player and delete the session file. Its place on each platform is liste
 
 Platforms and decoding:
 
-- The Windows build has not been tested.
+- On Windows, Player is tested with Lighting, Graphics and Display by the project's system test, on Windows 11. Building on Windows itself has not been tried: the builds tested were made on Linux.
+- On Windows every video frame is uploaded to the GPU as a new picture, so Player uses more processor time there than on macOS or Linux.
 - No hardware video decoding on Windows (Media Foundation), on Linux PCs (VA-API), or for H.264 on the Pi 4. HEVC and VP9 files play audio only there.
 - VP9 is decoded on macOS only, and only 4:2:0.
 - HE-AAC audio is not supported.

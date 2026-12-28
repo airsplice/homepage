@@ -48,7 +48,7 @@ The project's own Linux check runs in the player repository's Docker image. See 
 {{< tab name="Windows" >}}
 Outputs available: OMT and Spout. MIDI comes in through WinMM. The app's icon and title are embedded in the exe when it is built.
 
-Spout and MIDI input on Windows have been type-checked but not run. See [Limitations and troubleshooting]({{< relref "/docs/graphics/troubleshooting" >}}).
+Graphics runs on Windows 11 and passes the project's system test there, with OMT out and OSC in. The builds tested were made on Linux for Windows; building on Windows itself has not been tried yet. Spout and MIDI input on Windows have been type-checked but not run. See [Limitations and troubleshooting]({{< relref "/docs/graphics/troubleshooting" >}}).
 {{< /tab >}}
 {{< /tabs >}}
 

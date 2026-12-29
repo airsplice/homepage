@@ -6,7 +6,7 @@ accent: "#c9ff45"
 accentInk: "#4b7300"
 repo: "https://github.com/airsplice/player"
 # From the app's Cargo.toml: change it here when the app is released again.
-version: "0.7.0"
+version: "0.8.0"
 tagline: "Video and music playback for shows."
 description: "Airsplice Player plays video, music and stills from a playlist, full screen on any number of displays, and takes cues over OSC, DMX and MIDI Show Control."
 lede: "A playlist, tabs to cut between, and the picture full screen on as many displays as you plug in. Seeks land on the exact time asked for, and the next entry is cued in the background, so moving on is instant."

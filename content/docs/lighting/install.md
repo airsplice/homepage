@@ -38,7 +38,7 @@ sudo apt install pkg-config libclang-dev libasound2-dev \
 MIDI fixtures use the ALSA sequencer. MIDI Show Control out is not available on Linux yet. The console builds and runs without it.
 {{< /tab >}}
 {{< tab name="Windows" >}}
-The console builds for Windows, and the build gives the exe its icon and title. Serial ports (USB DMX interfaces) and MIDI out on Windows have been type-checked, not run. MIDI Show Control out is not available on Windows yet.
+The console runs on Windows 11 and passes the project's system test there, with builds made on Linux for Windows. A build made on Windows gives the exe its icon and title; building on Windows itself has not been tried yet. Serial ports (USB DMX interfaces) and MIDI out on Windows have been type-checked, not run. MIDI Show Control out is not available on Windows yet.
 {{< /tab >}}
 {{< /tabs >}}
 

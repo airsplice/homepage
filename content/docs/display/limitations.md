@@ -7,6 +7,8 @@ description: What Display does not do yet, and how to build and test it.
 ## Known limitations
 
 - No NDI yet.
+- On Windows, OMT sources full screen are tested on Windows 11 by the project's system test. Building on Windows itself has not been tried: the builds tested were made on Linux.
+- A source with transparency, such as Graphics' output, is uploaded to the GPU as a full picture every frame, on every system, so it costs more processor time than opaque video. On Linux and Windows, opaque video is converted to RGB on the GPU.
 - Spout has been type-checked for Windows but not run.
 - Syphon and OMT have been tested against the Player's own senders and the protocol, not yet with other apps by eye.
 - Sound is resampled simply (linear), which is fine for monitoring.

@@ -1,15 +1,15 @@
 ---
 title: Player
 weight: 20
-description: Airsplice Player is a video and music player for running shows on macOS, Linux and the Raspberry Pi 5.
+description: Airsplice Player is a video and music player for running shows on macOS, Linux, the Raspberry Pi 5 and Windows.
 ---
 
-Airsplice Player is a video and music player for macOS, Linux and the Raspberry Pi 5. It plays a playlist of video, sound and images to any number of displays, takes cues from show software and lighting desks, and shares its picture with other apps and over the network.
+Airsplice Player is a video and music player for macOS, Linux, the Raspberry Pi 5 and Windows. It plays a playlist of video, sound and images to any number of displays, takes cues from show software and lighting desks, and shares its picture with other apps and over the network.
 
 Decoding is done by Rust libraries and the operating system's hardware decoders, with no FFmpeg, GStreamer or libVLC underneath.
 
 {{< callout type="info" >}}
-Player is early software. It is tested on macOS, Linux and the Raspberry Pi 5. The Windows build has not been tested.
+Player is early software. It is tested on macOS, Linux, the Raspberry Pi 5 and Windows. Windows is the newest of these: see its [known limitations]({{< relref "/docs/player/troubleshooting" >}}#known-limitations).
 {{< /callout >}}
 
 ## What it does

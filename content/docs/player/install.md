@@ -37,7 +37,9 @@ sudo apt install build-essential libclang-dev libasound2-dev \
 ```
 {{< /tab >}}
 {{< tab name="Windows" >}}
-Install Visual Studio Build Tools with the C++ workload. The Windows build has not been tested.
+Install Visual Studio Build Tools with the C++ workload.
+
+Player runs on Windows 11 and passes the project's system test there. The builds tested were made on Linux for Windows; building on Windows itself has not been tried yet.
 {{< /tab >}}
 {{< /tabs >}}
 

@@ -70,7 +70,7 @@ Time per frame on an Apple M5 Max, including copies to and from the GPU. It has 
 | 720p to 1440p | 1.5 ms | 1.5 ms |
 | 1080p to 2160p | 2.7 ms | 3.2 ms |
 
-On macOS and Windows, upscaled frames make a round trip through the GPU: upload, upscale, read back, upload again. That is cheap with unified memory (Apple silicon) and costs bus bandwidth on discrete GPUs. On Linux, 4:2:0 video is upscaled where it is drawn.
+On macOS, upscaled frames make a round trip through the GPU: upload, upscale, read back, upload again. That is cheap with unified memory (Apple silicon). On Linux and Windows, 4:2:0 video is upscaled where it is drawn.
 
 ## Audio output
 

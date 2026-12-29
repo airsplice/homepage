@@ -146,7 +146,7 @@ Quit the player and delete the session file. Its place on each platform is liste
 Platforms and decoding:
 
 - On Windows, Player is tested with Lighting, Graphics and Display by the project's system test, on Windows 11. Building on Windows itself has not been tried: the builds tested were made on Linux.
-- On Windows every video frame is uploaded to the GPU as a new picture, so Player uses more processor time there than on macOS or Linux.
+- On Windows, 4:2:0 video is drawn and upscaled on the GPU, as on Linux. Decoding is in software there, so Player still uses more processor time on Windows than on a Mac.
 - No hardware video decoding on Windows (Media Foundation), on Linux PCs (VA-API), or for H.264 on the Pi 4. HEVC and VP9 files play audio only there.
 - VP9 is decoded on macOS only, and only 4:2:0.
 - HE-AAC audio is not supported.
@@ -160,7 +160,7 @@ Raspberry Pi 5 performance:
 
 Upscaling and sound:
 
-- On macOS and Windows, upscaled frames make a round trip through the GPU: upload, upscale, read back, upload again. That is cheap with unified memory (Apple silicon) and costs bus bandwidth on discrete GPUs. On Linux 4:2:0 video is upscaled where it is drawn.
+- On macOS, upscaled frames make a round trip through the GPU: upload, upscale, read back, upload again. That is cheap with unified memory (Apple silicon). On Linux and Windows, 4:2:0 video is upscaled where it is drawn.
 - Through PulseAudio's ALSA plugin, used only when the app cannot reach the sound server directly, sound can start about 2 seconds late (video waits, so sync is kept).
 
 Remote control:

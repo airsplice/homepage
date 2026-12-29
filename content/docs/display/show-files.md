@@ -37,6 +37,13 @@ display:
   - display: Display 2
     id: 37D8832A-2D66-02CA-B9F7-8F30A301B230
     source: syphon:Airsplice Graphics
+    adjust:
+      fit: fill
+      rotate: 90
+      mirror: true
+      zoom: 0.95
+      x: 0.01
+      corners: [[0, 0], [-0.02, 0.01], [0, 0], [0, 0]]
 ```
 
 | Key | Meaning |
@@ -53,6 +60,18 @@ A monitor:
 | `display` | how it is listed: `Main display`, `Display 2` and so on |
 | `id` | its id on the computer that saved the show |
 | `source` | what it shows |
+| `adjust` | how the picture is placed on it; as it comes when left out |
+
+An adjustment lists only what differs from a picture as it comes:
+
+| Key | Meaning |
+|---|---|
+| `fit` | `fit` (all of the picture, the default), `fill` (cover the monitor, cut the edges) or `stretch` |
+| `rotate` | clockwise, in degrees: 0, 90, 180 or 270 |
+| `mirror`, `flip` | swapped left to right, top to bottom |
+| `zoom`, `width`, `height` | size, where 1 is as fitted; 0.1 to 4 |
+| `x`, `y` | moved right and down, as a fraction of the monitor |
+| `corners` | how far each corner is pulled, as fractions of the monitor: top left, top right, bottom right, bottom left |
 
 A source is its kind and name:
 

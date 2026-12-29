@@ -38,11 +38,19 @@ The display icon in the title bar switches all outputs off and on. The key is Cm
 | Fit | **Fit** shows all of the picture, with black beside it. **Fill** covers the monitor and cuts off the picture's edges. **Stretch** covers it and gives up the picture's shape. |
 | Rotate | Turns the picture clockwise by 90, 180 or 270 degrees, for a monitor on its side or a projector hung upside down. |
 | Mirror | **Left to right** for rear projection, **Top to bottom** for a mirror rig. |
-| Zoom, Width, Height | Size, a hundredth at a time, from 10% to 400%. Width and height apply on top of zoom. |
-| Across, Down | Moves the picture, half a hundredth of the monitor at a time. |
+| Zoom, Width, Height | Size, from 10% to 400%. Width and height apply on top of zoom. |
+| Across, Down | Moves the picture, as a share of the monitor. |
 | Corners | Drag any of the four corners in the preview to pull the picture out of square, for a projector that is not square to its screen. **Square** puts the corners back. |
+| Pull across, Pull down | Shown while corners are chosen: how far they are pulled. |
 
-- The corner you last touched is lit. The arrow keys move it by a thousandth of the monitor, and by a hundredth with Shift.
+Each number sits in a box between two buttons that step it. Click the box to type a percentage: Enter takes it, Tab takes it and moves to the next box, and Escape leaves it as it was.
+
+In the preview:
+
+- Drag the picture to move it.
+- Drag a corner to pull it. That corner is then chosen and lit, and the arrow keys move it by a thousandth of the monitor, or a hundredth with Shift.
+- Shift-click corners to choose several. The arrow keys, a drag of any of them and the Pull boxes then move them together.
+- Shift-drag a corner to size the picture about its middle. Zoom follows.
 - **Reset** puts everything back as it came. Escape closes the panel.
 - The Adjust button stays lit on a monitor whose picture is placed any way but as it comes.
 - Sizes and distances are fractions of the monitor, so an adjustment means the same on a monitor of any size.
@@ -65,5 +73,5 @@ What you choose is kept between launches in `airsplice-display/session.json` in 
 | Cmd-Shift-F, or Ctrl-Shift-F | Switch all outputs off or on |
 | Cmd-S, or Ctrl-S | Save the show |
 | Cmd-O | Open a show |
-| Arrow keys | Move the chosen corner of the open adjustment; further with Shift |
-| Escape | Let go of the corner, then close the adjustment |
+| Arrow keys | Move the chosen corners of the open adjustment; further with Shift |
+| Escape | Leave a box being typed in, then let go of the corners, then close the adjustment |
